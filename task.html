@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Session 12</title>
+</head>
+<body>
+    <script>
+        
+var repeat = true;
+
+while(repeat){
+
+    var size;
+
+    do{
+
+        size = prompt("Enter Array Size: ");
+
+    }while (isNaN(size) || size <= 0);
+
+    var arr = []
+
+    for (var i=0;i<size;i++){
+
+        var num;
+
+        do{
+
+            num = Number(prompt("Enter number " + (i + 1)));
+
+          } while (isNaN(num));
+
+        arr.push(num);
+    }
+
+    var choice = prompt(
+      "Choose letter:\n" +
+      "a: display array\n" +
+      "b: ascending order\n" +
+      "c: descending order\n" +
+      "d: reversed array\n" +
+      "e: even numbers only\n" +
+      "f: divisible by number\n" +
+      "g: 30% discount\n" +
+      "h: concat with ***"
+    );
+
+    if (choice == "a"){
+
+        alert(arr);
+
+    }
+    else if(choice == "b"){
+
+        alert(arr.slice().sort(function(x,y){return x-y}));
+
+    }
+    else if(choice == "c"){
+
+        alert(arr.slice().sort(function(x,y){return y-x}));
+
+    }
+    else if (choice == "d"){
+
+        alert(arr.slice().reverse());
+
+    }
+    else if (choice == "e"){
+
+        var even = arr.filter(function(n){return n%2 == 0});
+
+        if (even.length === 0){
+
+            alert("No Even Numbers");
+
+        }
+
+        alert(even);
+
+    }
+
+    else if (choice == "f"){
+
+        resnum = Number(prompt("Enter a Number: "));
+        
+        var result = arr.filter(function(n){return n%resnum === 0});
+
+        if (result.length === 0){
+
+            alert("No Result");
+
+        }
+
+        alert(result);
+
+    }
+
+    else if (choice == "g"){
+        
+        var discount = arr.map(function(n){return n*0.7});
+
+        alert(discount);
+
+    }
+
+    else if (choice == "h"){
+
+        alert(arr.join("***"));
+        
+    }
+
+    else {
+
+    alert("Invalid choice");
+
+    }
+
+    repeat = confirm("Do you want to repeat?");
+
+}
+    </script>
+</body>
+</html>
